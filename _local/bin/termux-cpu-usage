@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-cores=$(lscpu | grep "CPU(s):" | awk '{print $2}')
-
-ps -eo pcpu | sed '1d' | awk "{ sum += \$1} END {sum /= $cores; printf \"%.0f\\n\", sum}"
