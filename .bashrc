@@ -1,3 +1,12 @@
+# PATH
+
+if [ -d "$HOME/.config/yarn/global" ] ; then
+    PATH="$HOME/.config/yarn/global:$PATH"
+fi
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
 
 # Xorg
 export DISPLAY=:1
