@@ -24,51 +24,59 @@ ContentPanel {
     }
 
     property int padding: 5
-    width: marqueeContainer.width + padding * 2
+    width: row.width + padding * 2
 
-    Item {
-        id: marqueeContainer
+    Row {
+        id: row
 
-        readonly property real maxTextWidth: 200
-        readonly property real overflow: txt.implicitWidth - width
+        height: root.height - root.padding * 2
 
-        width: Math.min(txt.implicitWidth, maxTextWidth)
-        height: txt.implicitHeight
-
-        anchors.verticalCenter: root.verticalCenter
         x: root.padding
-        clip: true
+        y: root.padding
 
-        BaseText {
-            id: txt
-            text: root.activePlayer?.trackTitle ?? "No Media"
-            anchors.verticalCenter: parent.verticalCenter
-            x: 0
+        Item {
+            id: marqueeContainer
 
-            onTextChanged: x = 0
+            readonly property real maxTextWidth: 200
+            readonly property real overflow: txt.implicitWidth - width
 
-            SequentialAnimation on x {
-                id: scrollAnim
-                running: marqueeContainer.overflow > 0
-                loops: Animation.Infinite
+            width: Math.min(txt.implicitWidth, maxTextWidth)
+            height: txt.implicitHeight
 
-                PauseAnimation { duration: 1500 }
+            anchors.verticalCenter: row.verticalCenter
+            x: root.padding
+            clip: true
 
-                NumberAnimation {
-                    to: -marqueeContainer.overflow
-                    duration: Math.max(1000, marqueeContainer.overflow * 35)
-                    easing.type: Easing.InOutSine
-                }
+            BaseText {
+                id: txt
+                text: root.activePlayer?.trackTitle ?? "No Media"
+                anchors.verticalCenter: parent.verticalCenter
+                x: 0
 
-                PauseAnimation { duration: 1500 }
+                onTextChanged: x = 0
 
-                NumberAnimation {
-                    to: 0
-                    duration: Math.max(1000, marqueeContainer.overflow * 35)
-                    easing.type: Easing.InOutSine
+                SequentialAnimation on x {
+                    id: scrollAnim
+                    running: marqueeContainer.overflow > 0
+                    loops: Animation.Infinite
+
+                    PauseAnimation { duration: 1500 }
+
+                    NumberAnimation {
+                        to: -marqueeContainer.overflow
+                        duration: Math.max(1000, marqueeContainer.overflow * 35)
+                        easing.type: Easing.InOutSine
+                    }
+
+                    PauseAnimation { duration: 1500 }
+
+                    NumberAnimation {
+                        to: 0
+                        duration: Math.max(1000, marqueeContainer.overflow * 35)
+                        easing.type: Easing.InOutSine
+                    }
                 }
             }
         }
     }
-
 }
