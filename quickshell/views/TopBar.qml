@@ -3,7 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 import "root:/"
 import "root:/commons"
-import "root:/modules"
+import "root:/views/topbar"
 
 PanelWindow {
     id: root
