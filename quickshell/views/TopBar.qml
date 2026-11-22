@@ -68,6 +68,7 @@ PanelWindow {
             spacing: 5
 
             HyprWorkspace { height: parent.height }
+            MusicPlayer { height: parent.height }
         }
 
         Row {
