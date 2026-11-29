@@ -5,6 +5,7 @@ import QtQuick
 import "root:/"
 import "root:/views/"
 import "root:/views/topbar"
+import "root:/views/background"
 import "root:/utils/"
 
 ShellRoot {
