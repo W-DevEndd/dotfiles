@@ -89,10 +89,10 @@ Canvas {
                     var targetSource = ""
                     if (cmdInput.text.startsWith("/wallpaper ")) {
                         root.width = 1500
-                        targetSource = Qt.resolvedUrl("./command_palette/WallpaperPicker.qml")
+                        targetSource = Qt.resolvedUrl("./modes/WallpaperPicker.qml")
                     } else {
                         root.width = 555
-                        targetSource = Qt.resolvedUrl("./command_palette/Launcher.qml")
+                        targetSource = Qt.resolvedUrl("./modes/Launcher.qml")
                     }
 
                     if (contentLoader.source !== targetSource) {

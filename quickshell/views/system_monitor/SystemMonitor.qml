@@ -2,7 +2,7 @@ import QtQuick
 import "root:/"
 import "root:/commons/"
 import "root:/utils/"
-import "root:/views/system_monitor/"
+import "root:/views/system_monitor/controls"
 
 Rectangle {
     id: root

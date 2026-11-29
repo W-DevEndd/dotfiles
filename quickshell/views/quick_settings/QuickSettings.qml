@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import "root:/"
-import "./quicksettings/"
+import "./pages/"
 
 Rectangle {
     id: root

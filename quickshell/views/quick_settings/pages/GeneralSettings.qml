@@ -22,7 +22,7 @@ Column {
             onClicked: SystemStates.wifiEnabled = !SystemStates.wifiEnabled
             onSecondaryClicked: {
                 parentContentContext.isInExtraContent = true
-                parentContentContext.loadExtraContent("quicksettings/WifiSetting.qml", {
+                parentContentContext.loadExtraContent("./pages/WifiSettings.qml", {
                     parentContentContext: root.parentContentContext
                 })
             }

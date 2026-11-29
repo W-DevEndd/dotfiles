@@ -3,9 +3,12 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import "root:/"
-import "root:/views/"
 import "root:/views/topbar"
 import "root:/views/background"
+import "root:/views/command_palette"
+import "root:/views/quick_settings"
+import "root:/views/system_monitor"
+import "root:/views/overlays/"
 import "root:/utils/"
 
 ShellRoot {
@@ -101,7 +104,7 @@ ShellRoot {
             }
 
             active: openProgress !== 0.0
-            Component.onCompleted: setSource("./views/Quicksettings.qml", { radius: root.windowRouding })
+            Component.onCompleted: setSource("./views/quick_settings/QuickSettings.qml", { radius: root.windowRouding })
         }
 
         Loader {
@@ -117,7 +120,7 @@ ShellRoot {
             }
 
             active: openProgress !== 0.0
-            Component.onCompleted: setSource("./views/CommandPalette.qml", {
+            Component.onCompleted: setSource("./views/command_palette/CommandPalette.qml", {
                 contentLoaderActive: Qt.binding(function() { return PpStates.showCommandPalette }),
                 radius: root.windowRouding,
                 handleClose: () => { PpStates.showCommandPalette = false },
@@ -140,7 +143,7 @@ ShellRoot {
             }
 
             Component.onCompleted: {
-                systemMonitorLoader.setSource("./views/SystemMonitor.qml", {
+                systemMonitorLoader.setSource("./views/system_monitor/SystemMonitor.qml", {
                     opacity: root.shellOpacity,
                     radius: root.windowRouding
                 })
