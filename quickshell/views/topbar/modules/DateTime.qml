@@ -1,8 +1,8 @@
 import Quickshell
 import QtQuick
-import "root:/commons/"
+import "root:/_shared/generic"
 
-ContentPanel {
+BasePanel {
     id: root
 
     property int padding: 5

@@ -1,9 +1,9 @@
 import QtQuick
 import Quickshell.Services.SystemTray
-import "root:/"
-import "root:/commons"
+import "root:/_shared/generic"
+import "root:/core/theme"
 
-ContentPanel {
+BasePanel {
     id: root
 
     property int iconPadding: 5;

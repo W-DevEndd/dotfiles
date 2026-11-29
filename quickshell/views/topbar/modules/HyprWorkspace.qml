@@ -1,22 +1,23 @@
 import Quickshell.Hyprland
 import QtQuick
-import "root:/commons"
-import "root:/"
+import "root:/core/theme"
+import "root:/_shared/generic"
 
-ContentPanel {
+BasePanel {
     id: root
 
     property int padding: 5
     width: workspcNumbers.width
     Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
-    Rectangle {
+    BasePanel {
         id: focusedScroller
         height: root.height - root.padding
         width: height
 
-        color: Catppuccin.red
-        radius: 6
+        bgColor: Catppuccin.red
+        bgRadius: 6
+        borderWidth: 0
 
         y: root.padding / 2
         x: root.padding / 2 + (height + root.padding) * Hyprland.workspaces.values.indexOf(Hyprland.focusedWorkspace)

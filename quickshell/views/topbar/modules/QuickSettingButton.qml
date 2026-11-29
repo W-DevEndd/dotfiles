@@ -1,8 +1,8 @@
 import QtQuick
-import "root:/"
-import "root:/commons/"
+import "root:/_shared/generic"
+import "root:/core/theme"
 
-ContentPanel {
+BasePanel {
     id: root
 
     width: height
@@ -16,7 +16,7 @@ ContentPanel {
 
     MouseArea {
         anchors.fill: root
-        onClicked: PpStates.showQuickSettings = !PpStates.showQuickSettings
+        onClicked: PopupStates.showQuickSettings = !PopupStates.showQuickSettings
 
         HoverHandler {
             id: hoverHandler

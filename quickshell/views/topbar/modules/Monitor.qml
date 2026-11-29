@@ -1,10 +1,10 @@
 import QtQuick
-import "root:/"
-import "root:/commons/"
-import "root:/utils/"
+import "root:/_shared/generic"
+import "root:/core/theme"
+import "root:/core/services"
+import "root:/core/utils"
 
-
-ContentPanel {
+BasePanel {
     id: root
     width: r.width + padding * 2
     property int padding: 8
@@ -16,7 +16,7 @@ ContentPanel {
 
         spacing: 10
 
-        PrefixText {
+        KeyValueText {
 
             value: StrConverter.byteToH(SystemMonitorStates.netDownPerS + SystemMonitorStates.netUpPerS) + "/s"
 
@@ -25,21 +25,21 @@ ContentPanel {
 
             height: root.height
         }
-        PrefixText {
+        KeyValueText {
             value: SystemMonitorStates.cpuPerc + "%"
             prefix: ""
             prefixColor: Catppuccin.blue
 
             height: root.height
         }
-        PrefixText {
+        KeyValueText {
             value: SystemMonitorStates.memPerc + "%"
             prefix: ""
             prefixColor: Catppuccin.green
 
             height: root.height
         }
-        PrefixText {
+        KeyValueText {
             visible: SystemMonitorStates.swapPerc >= 10
             value: SystemMonitorStates.swapPerc + "%"
             prefix: ""

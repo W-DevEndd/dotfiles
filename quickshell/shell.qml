@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import QtQuick
 import "root:/"
 import "root:/views/"
+import "root:/views/topbar"
 import "root:/utils/"
 
 ShellRoot {

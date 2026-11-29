@@ -1,8 +1,8 @@
 import Quickshell.Services.Mpris
 import QtQuick
-import "root:/commons/"
+import "root:/_shared/generic"
 
-ContentPanel {
+BasePanel {
     id: root
 
     readonly property var players: Mpris.players.values
@@ -30,9 +30,16 @@ ContentPanel {
         id: row
 
         height: root.height - root.padding * 2
+        spacing: 5
 
         x: root.padding
         y: root.padding
+
+        Rectangle {
+            id: playIcon
+            height: row.height
+            width: height
+        }
 
         Item {
             id: marqueeContainer
