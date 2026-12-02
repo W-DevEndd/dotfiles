@@ -25,6 +25,7 @@ return {
         vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action,	{})
         vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition,	{})
         vim.keymap.set("n", "<leader>dl", vim.lsp.buf.declaration,	{})
+        vim.keymap.set("n", "<leader>fm", vim.lsp.buf.format,   	{})
         vim.keymap.set("n", "[d", vim.diagnostic.goto_prev,			{})
         vim.keymap.set("n", "]d", vim.diagnostic.goto_next,			{})
     end,
