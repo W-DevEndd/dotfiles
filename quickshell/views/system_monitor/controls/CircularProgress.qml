@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
-import "root:/"
-import "root:/commons/"
+import "root:/core/theme"
+import "root:/_shared/generic"
 
 Item {
     id: root
