@@ -3,7 +3,8 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Widgets
 import "root:/"
-import "root:/commons/"
+import "root:/_shared/generic"
+import "root:/core/theme"
 
 ListView {
     id: root
@@ -59,11 +60,12 @@ ListView {
         }
     }
 
-    highlight: Rectangle {
+    highlight: BasePanel {
         width: root.width
         height: 40
-        color: Catppuccin.surface0
-        radius: 10
+        bgColor: Catppuccin.surface0
+        bgRadius: 10
+        borderWidth: 0
 
         Behavior on y { SpringAnimation {
             spring: 3

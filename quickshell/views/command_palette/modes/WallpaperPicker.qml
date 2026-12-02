@@ -4,8 +4,8 @@ import QtMultimedia
 import Quickshell.Io
 import Quickshell.Widgets
 import "root:/"
-import "root:/commons/"
-import "root:/utils/"
+import "root:/_shared/generic/"
+import "root:/core/utils/"
 
 Column {
     id: root

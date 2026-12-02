@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import "root:/"
+import "root:/core/theme"
 
 Canvas {
     id: root
