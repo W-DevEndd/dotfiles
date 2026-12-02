@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/"
-import "root:/commons/"
+import "root:/core/theme"
+import "root:/_shared/generic"
 import "root:/utils/"
 import "root:/views/system_monitor/controls"
 
@@ -126,14 +127,14 @@ Rectangle {
                     height: childrenRect.height
                     anchors.bottom: parent.bottom
 
-                    AnchoredPrefixText {
+                    AlignedKeyValueText {
                         width: parent.width
 
                         prefix: ""
                         value: StrConverter.byteToH(SystemMonitorStates.netUpPerS) + "/s"
                         prefixColor: Catppuccin.red
                     }
-                    AnchoredPrefixText {
+                    AlignedKeyValueText {
                         width: parent.width
 
                         prefix: ""
