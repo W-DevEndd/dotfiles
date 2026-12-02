@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "root:/"
-import "root:/commons"
+import "root:/core/theme"
+import "root:/_shared/generic"
 
 
 Item {

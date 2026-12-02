@@ -1,5 +1,5 @@
 import QtQuick
-import "root:/"
+import "root:/core/theme"
 import "./"
 
 Row {

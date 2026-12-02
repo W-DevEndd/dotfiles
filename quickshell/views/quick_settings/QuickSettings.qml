@@ -1,22 +1,19 @@
 import Quickshell
 import QtQuick
 import "root:/"
+import "root:/_shared/generic"
 import "./pages/"
 
-Rectangle {
+BasePanel {
     id: root
+
+    property int radius: 10
+    bgRadius: radius
 
     MouseArea { anchors.fill: root }
 
-    color: Catppuccin.base
-    border {
-        width: 2
-        color: Catppuccin.surface0
-    }
-
     height: content.height
     width: 333
-    radius: root.radius
 
     clip: true
     Row {

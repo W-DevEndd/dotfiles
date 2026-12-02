@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import "root:/"
-import "root:/commons/options"
+import "../controls/"
 
 Column {
     id: root

@@ -3,7 +3,7 @@ import QtQuick.Controls
 import Quickshell.Networking
 import "root:/"
 import "root:/commons"
-import "root:/commons/options"
+import "../controls/"
 
 Column {
     id: root
