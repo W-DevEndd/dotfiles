@@ -1,9 +1,9 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
-import "root:/"
-import "root:/commons"
-import "root:/views/topbar/modules"
+import "root:/core/theme"
+import "root:/_shared/generic"
+import "./modules/"
 
 PanelWindow {
     id: root
