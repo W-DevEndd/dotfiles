@@ -1,11 +1,13 @@
 import QtQuick
 import QtQuick.Controls
 import "root:/"
-import "root:/commons/"
+import "root:/_shared/generic"
 
-Rectangle {
+BasePanel {
     id: root
 
+    property int radius: 10
+    bgRadius: radius
 
     function handleLoad(comp) {
         loader.sourceComponent = comp
@@ -83,12 +85,6 @@ Rectangle {
         duration: 400
         easing.type: Easing.OutBack
     }}
-
-    color: Catppuccin.base
-    border {
-        width: 2
-        color: Catppuccin.surface0
-    }
 
     Component {
         id: emptyPanel

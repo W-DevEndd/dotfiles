@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "root:/"
-import "root:/commons/"
+import "root:/_shared/generic"
 
 PanelWindow {
     id: root
@@ -40,16 +40,12 @@ PanelWindow {
         Repeater {
             id: notiLoader
             model: ListModel {}
-            delegate: Rectangle {
+            delegate: BasePanel {
                 id: notiControl
                 width: content.width
                 height: 96
-                radius: root.corner
-                color: Catppuccin.base
-                border {
-                    width: 2
-                    color: Catppuccin.blue
-                }
+                bgRadius: root.corner
+                borderColor: Catppuccin.blue
 
                 property int padding: 12
 
