@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Networking
 import "root:/"
-import "root:/commons"
+import "root:/_shared/generic"
+import "root:/core/theme"
 import "../controls/"
 
 Column {

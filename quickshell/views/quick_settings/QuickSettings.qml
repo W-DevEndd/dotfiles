@@ -1,6 +1,5 @@
 import Quickshell
 import QtQuick
-import "root:/"
 import "root:/_shared/generic"
 import "./pages/"
 
