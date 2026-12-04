@@ -2,7 +2,6 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
-import "root:/"
 import "root:/core/services"
 import "root:/core/theme"
 import "root:/views/topbar"

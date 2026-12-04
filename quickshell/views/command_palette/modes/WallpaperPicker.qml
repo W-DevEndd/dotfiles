@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtMultimedia
 import Quickshell.Io
 import Quickshell.Widgets
-import "root:/"
 import "root:/core/services"
 import "root:/core/theme"
 import "root:/core/utils/"
@@ -26,17 +25,17 @@ Column {
 
     property string typingWallsDir: ""
     property string searchingName: ""
-    property string wallpapersDir: Pathlibs.userResolve([ShellStates.wallpapersDir, typingWallsDir].join('/'))
+    property string wallpapersDir: Pathlibs.userResolve([ShellConfig.wallpapersDir, typingWallsDir].join('/'))
 
     function incrementCurrentIndex() { wallpapersView.incrementCurrentIndex() }
     function decrementCurrentIndex() { wallpapersView.decrementCurrentIndex() }
     function handleEnter() {
         if (option.startsWith("./") || option.startsWith("../")) {
-            ShellStates.wallpapersDir = root.wallpapersDir
+            ShellConfig.wallpapersDir = root.wallpapersDir
             root.typingWallsDir = ""
             PopupStates.cmpHandleAutoComplete("/wallpaper ")
         } else {
-            ShellStates.currentWallpaper = wallpapersView.model[wallpapersView.currentIndex]
+            ShellConfig.currentWallpaper = wallpapersView.model[wallpapersView.currentIndex]
         }
     }
     property var handleClose: () => {
@@ -86,7 +85,7 @@ Column {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
                     if (wallpapersView.currentIndex == index) {
-                        ShellStates.currentWallpaper = modelData
+                        ShellConfig.currentWallpaper = modelData
                     } else {
                         wallpapersView.currentIndex = index
                     }
@@ -199,7 +198,7 @@ Column {
                             name: f,
                             path: [wallpapersCollector.wallsDir, f].join('/'),
                         })
-                        if (f === ShellStates.currentWallpaper.name)
+                        if (f === ShellConfig.currentWallpaper.name)
                             focusedIndex = i
                     })
                     wallpapersView.unfilteredModel = wallpapers

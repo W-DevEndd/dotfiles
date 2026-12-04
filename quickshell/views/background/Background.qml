@@ -3,8 +3,8 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import QtQuick
 import QtMultimedia
-import "root:/"
-import "root:/utils/"
+import "root:/core/services"
+import "root:/core/utils"
 
 PanelWindow {
     id: root
@@ -122,9 +122,9 @@ PanelWindow {
     }
 
     Connections {
-        target: ShellStates
+        target: ShellConfig
         function onCurrentWallpaperChanged() {
-            wallpaperRenderer.model.append({ "path": ShellStates.currentWallpaper })
+            wallpaperRenderer.model.append({ "path": ShellConfig.currentWallpaper })
         }
     }
 }
