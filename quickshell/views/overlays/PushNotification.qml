@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import "root:/"
+import "root:/core/theme"
 import "root:/core/services"
 import "root:/_shared/generic"
 
