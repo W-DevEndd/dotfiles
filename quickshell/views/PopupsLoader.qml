@@ -32,6 +32,14 @@ PanelWindow {
     color.a: 0.0
 
     exclusionMode: ExclusionMode.Ignore
+
+    mask: Region {
+        x: 0
+        y: root.topbarMargins
+        width: root.width
+        height: root.height - root.topbarMargins
+    }
+
     anchors {
         top: true
         right: true
@@ -62,7 +70,7 @@ PanelWindow {
         }
 
         active: openProgress !== 0.0
-        Component.onCompleted: setSource("./quick_settings/QuickSettings.qml", { radius: root.windowRouding })
+        Component.onCompleted: setSource("./quick_settings/QuickSettings.qml", { radius: root.windowRounding })
     }
 
     Loader {
@@ -80,7 +88,7 @@ PanelWindow {
         active: openProgress !== 0.0
         Component.onCompleted: setSource("./command_palette/CommandPalette.qml", {
             contentLoaderActive: Qt.binding(function() { return PopupStates.showCommandPalette }),
-            radius: root.windowRouding,
+            radius: root.windowRounding,
             handleClose: () => { PopupStates.showCommandPalette = false },
         })
     }
@@ -103,7 +111,7 @@ PanelWindow {
         Component.onCompleted: {
             systemMonitorLoader.setSource("./system_monitor/SystemMonitor.qml", {
                 opacity: root.shellOpacity,
-                radius: root.windowRouding
+                radius: root.windowRounding
             })
         }
     }

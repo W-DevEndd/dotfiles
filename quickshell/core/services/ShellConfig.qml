@@ -11,6 +11,7 @@ QtObject {
     // Top-level Shell
     // ---
 
+    property var useTopBarBg: false
     property int windowGaps: 6
     property int windowRounding: 12
 

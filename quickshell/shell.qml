@@ -47,14 +47,16 @@ ShellRoot {
 
     TopBar {
         id: topbar
+        showBg: ShellConfig.useTopBarBg
         opacity: ShellConfig.shellOpacity
         cornerSize: ShellConfig.windowRounding + ShellConfig.windowGaps
         WlrLayershell.layer: (TopLvl.isFullScreen || PopupStates.needTopBar) ? WlrLayer.Overlay : WlrLayer.Bottom
-        margins.top: (TopLvl.isFullScreen && !PopupStates.needTopBar) ? -h : 0
+        margins.top: (TopLvl.isFullScreen && !PopupStates.needTopBar) ? -height : 0
     }
 
     PopupsLoader {
         id: popupsLoader
+
         windowGaps: ShellConfig.windowGaps
         windowRounding: ShellConfig.windowRounding
         shellOpacity: ShellConfig.shellOpacity
