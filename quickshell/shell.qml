@@ -156,7 +156,7 @@ ShellRoot {
 
             // property var isReady: false
             property var preload: [
-                SystemStates
+                DeviceStates
             ]
 
             property real openProgress: Number(PpStates.showOSB)

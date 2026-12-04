@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "root:/"
 import "root:/core/theme"
+import "root:/core/services"
 import "../controls/"
 
 Column {
@@ -18,9 +18,9 @@ Column {
         width: root.width
 
         SmallIconTextButtonWithExtra {
-            contentColor: SystemStates.wifiEnabled ? Catppuccin.blue : Catppuccin.text
+            contentColor: DeviceStates.wifiEnabled ? Catppuccin.blue : Catppuccin.text
 
-            onClicked: SystemStates.wifiEnabled = !SystemStates.wifiEnabled
+            onClicked: DeviceStates.wifiEnabled = !DeviceStates.wifiEnabled
             onSecondaryClicked: {
                 parentContentContext.isInExtraContent = true
                 parentContentContext.loadExtraContent("./pages/WifiSettings.qml", {
@@ -28,7 +28,7 @@ Column {
                 })
             }
 
-            property var connectedWifi: SystemStates.connectedWifi
+            property var connectedWifi: DeviceStates.connectedWifi
             property var wifiStreight: connectedWifi?.signalStrength ?? 0.0
 
             displayIcon: (
@@ -49,20 +49,20 @@ Column {
         SmallIconTextButton {
 
             displayIcon: (
-                SystemStates.isCharging ? "󱐋" :
-                SystemStates.batteryPerc >= 95 ? "󰁹" :
-                SystemStates.batteryPerc >= 85 ? "󰂂" :
-                SystemStates.batteryPerc >= 75 ? "󰂁" :
-                SystemStates.batteryPerc >= 65 ? "󰂀" :
-                SystemStates.batteryPerc >= 55 ? "󰁿" :
-                SystemStates.batteryPerc >= 45 ? "󰁾" :
-                SystemStates.batteryPerc >= 35 ? "󰁽" :
-                SystemStates.batteryPerc >= 25 ? "󰁼" :
-                SystemStates.batteryPerc >= 15 ? "󰁻" :
-                SystemStates.batteryPerc >= 5 ? "󰁺" : "󰂎"
+                DeviceStates.isCharging ? "󱐋" :
+                DeviceStates.batteryPerc >= 95 ? "󰁹" :
+                DeviceStates.batteryPerc >= 85 ? "󰂂" :
+                DeviceStates.batteryPerc >= 75 ? "󰂁" :
+                DeviceStates.batteryPerc >= 65 ? "󰂀" :
+                DeviceStates.batteryPerc >= 55 ? "󰁿" :
+                DeviceStates.batteryPerc >= 45 ? "󰁾" :
+                DeviceStates.batteryPerc >= 35 ? "󰁽" :
+                DeviceStates.batteryPerc >= 25 ? "󰁼" :
+                DeviceStates.batteryPerc >= 15 ? "󰁻" :
+                DeviceStates.batteryPerc >= 5 ? "󰁺" : "󰂎"
             )
-            displayText: SystemStates.batteryPerc + "%"
-            contentColor: SystemStates.isCharging ? Catppuccin.green : Catppuccin.text
+            displayText: DeviceStates.batteryPerc + "%"
+            contentColor: DeviceStates.isCharging ? Catppuccin.green : Catppuccin.text
 
             height: statusPanel.height
             anchors.right: statusPanel.right
@@ -85,7 +85,7 @@ Column {
                 height: 34
                 width: parent.width
 
-                displayIcon: SystemStates.isMutedSink ? "󰝟" : (
+                displayIcon: DeviceStates.isMutedSink ? "󰝟" : (
                     currentValue >= 40 ? "󰕾" :
                     currentValue >= 10 ? "󰖀" : "󰕿"
                 )
@@ -94,28 +94,28 @@ Column {
                 maxValue: 100
                 sliderStep: 5
                 Binding on currentValue {
-                    value: SystemStates.sinkVolume
+                    value: DeviceStates.sinkVolume
                 }
 
-                onCurrentValueChanged: SystemStates.sinkVolume = sinkAudioSlider.currentValue
-                clickIconHandle: () => SystemStates.isMutedSink = !SystemStates.isMutedSink
+                onCurrentValueChanged: DeviceStates.sinkVolume = sinkAudioSlider.currentValue
+                clickIconHandle: () => DeviceStates.isMutedSink = !DeviceStates.isMutedSink
             }
             OptionSlider {
                 id: sourceAudioSlider
                 height: 34
                 width: parent.width
 
-                displayIcon: SystemStates.isMutedSource ? "" : ""
+                displayIcon: DeviceStates.isMutedSource ? "" : ""
 
                 minValue: 0
                 maxValue: 100
                 sliderStep: 5
                 Binding on currentValue {
-                    value: SystemStates.sourceVolume
+                    value: DeviceStates.sourceVolume
                 }
 
-                onCurrentValueChanged: SystemStates.sourceVolume = sourceAudioSlider.currentValue
-                clickIconHandle: () => SystemStates.isMutedSource = !SystemStates.isMutedSource
+                onCurrentValueChanged: DeviceStates.sourceVolume = sourceAudioSlider.currentValue
+                clickIconHandle: () => DeviceStates.isMutedSource = !DeviceStates.isMutedSource
             }
             OptionSlider {
                 id: briSlider
@@ -142,10 +142,10 @@ Column {
                 maxValue: 100
                 sliderStep: 5
                 Binding on currentValue {
-                    value: SystemStates.brightnessVolume
+                    value: DeviceStates.brightnessVolume
                 }
 
-                onCurrentValueChanged: SystemStates.brightnessVolume = briSlider.currentValue
+                onCurrentValueChanged: DeviceStates.brightnessVolume = briSlider.currentValue
             }
             Item { height: 5; width: parent.width}
 
@@ -168,7 +168,7 @@ Column {
                         radius: 10
                         height: parent.height
                         width: parent.width / 3
-                        x: width * SystemStates.powerProfiles.indexOf(SystemStates.powerProfile)
+                        x: width * DeviceStates.powerProfiles.indexOf(DeviceStates.powerProfile)
                         Behavior on x { NumberAnimation {
                             duration: 400
                             easing.type: Easing.InOutExpo
@@ -188,7 +188,7 @@ Column {
                                     modelData === 1 ? "󰗑" : "󰓅"
                                 )
                                 contentColor: (
-                                    SystemStates.powerProfile === SystemStates.powerProfiles[modelData] ? Catppuccin.crust : Catppuccin.text
+                                    DeviceStates.powerProfile === DeviceStates.powerProfiles[modelData] ? Catppuccin.crust : Catppuccin.text
                                 )
                                 Behavior on contentColor { ColorAnimation {
                                     duration: 400
@@ -198,8 +198,8 @@ Column {
                                 height: parent.height
                                 width: parent.width / 3
 
-                                property var clickable: SystemStates.powerProfile != SystemStates.powerProfiles[modelData]
-                                onClicked: if (clickable) SystemStates.powerProfile = SystemStates.powerProfiles[modelData]
+                                property var clickable: DeviceStates.powerProfile != DeviceStates.powerProfiles[modelData]
+                                onClicked: if (clickable) DeviceStates.powerProfile = DeviceStates.powerProfiles[modelData]
                                 HoverHandler { enabled: parent.clickable; cursorShape: Qt.PointingHandCursor }
                             }
                         }

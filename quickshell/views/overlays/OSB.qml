@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "root:/"
+import "root:/core/services"
+import "root:/core/theme"
 import "root:/_shared/generic"
 
 BasePanel {
@@ -22,13 +23,13 @@ BasePanel {
     function loadSinkSlider() {
         handleLoad(sliderComp)
 
-        var vol = SystemStates.sinkVolume
+        var vol = DeviceStates.sinkVolume
 
         loader.item.currentValue = vol
         loader.item.minValue = 0
         loader.item.maxValue = 100
 
-        loader.item.displayIcon = SystemStates.isMutedSink ? "󰝟" : (
+        loader.item.displayIcon = DeviceStates.isMutedSink ? "󰝟" : (
             vol >= 40 ? "󰕾" :
             vol >= 10 ? "󰖀" : "󰕿"
         )
@@ -37,19 +38,19 @@ BasePanel {
     function loadSourceSlider() {
         handleLoad(sliderComp)
 
-        var vol = SystemStates.sourceVolume
+        var vol = DeviceStates.sourceVolume
 
         loader.item.currentValue = vol
         loader.item.minValue = 0
         loader.item.maxValue = 100
 
-        loader.item.displayIcon = SystemStates.isMutedSource ? "" : ""
+        loader.item.displayIcon = DeviceStates.isMutedSource ? "" : ""
     }
 
     function loadBrightnessSlider() {
         handleLoad(sliderComp)
 
-        var vol = SystemStates.brightnessVolume
+        var vol = DeviceStates.brightnessVolume
 
         loader.item.currentValue = vol
         loader.item.minValue = 0
