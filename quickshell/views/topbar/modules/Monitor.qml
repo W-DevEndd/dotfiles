@@ -52,6 +52,6 @@ BasePanel {
     MouseArea {
         anchors.fill: root
         cursorShape: Qt.PointingHandCursor
-        onClicked: PpStates.showSystemMonitor = !PpStates.showSystemMonitor
+        onClicked: PopupStates.showSystemMonitor = !PopupStates.showSystemMonitor
     }
 }

@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/_shared/generic"
+import "root:/core/services"
 import "root:/core/theme"
 
 BasePanel {

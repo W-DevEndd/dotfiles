@@ -52,8 +52,8 @@ ShellRoot {
         id: topbar
         opacity: root.shellOpacity
         cornerSize: root.windowRouding + root.windowGaps
-        WlrLayershell.layer: (TopLvl.isFullScreen || PpStates.needTopBar) ? WlrLayer.Overlay : WlrLayer.Bottom
-        margins.top: (TopLvl.isFullScreen && !PpStates.needTopBar) ? -h : 0
+        WlrLayershell.layer: (TopLvl.isFullScreen || PopupStates.needTopBar) ? WlrLayer.Overlay : WlrLayer.Bottom
+        margins.top: (TopLvl.isFullScreen && !PopupStates.needTopBar) ? -h : 0
     }
 
     PanelWindow {
@@ -65,7 +65,7 @@ ShellRoot {
             easing.type: Easing.OutExpo
         }}
         WlrLayershell.layer: WlrLayer.Overlay
-        focusable: PpStates.focusPopup
+        focusable: PopupStates.focusPopup
         visible: (
             quicksettingsLoader.openProgress  ||
             commandPaletteLoader.openProgress ||
@@ -85,16 +85,16 @@ ShellRoot {
 
         MouseArea {
             anchors.fill: parent
-            onClicked: PpStates.handleCloseAll()
+            onClicked: PopupStates.handleCloseAll()
         }
         Shortcut {
             sequence: "Escape"
-            onActivated: PpStates.handleCloseAll()
+            onActivated: PopupStates.handleCloseAll()
         }
 
         Loader {
             id: quicksettingsLoader
-            property real openProgress: Number(PpStates.showQuickSettings)
+            property real openProgress: Number(PopupStates.showQuickSettings)
             Behavior on openProgress { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
             opacity: openProgress * root.shellOpacity
@@ -111,7 +111,7 @@ ShellRoot {
 
         Loader {
             id: commandPaletteLoader
-            property real openProgress: Number(PpStates.showCommandPalette)
+            property real openProgress: Number(PopupStates.showCommandPalette)
             Behavior on openProgress { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
             opacity: root.shellOpacity
@@ -123,16 +123,16 @@ ShellRoot {
 
             active: openProgress !== 0.0
             Component.onCompleted: setSource("./views/command_palette/CommandPalette.qml", {
-                contentLoaderActive: Qt.binding(function() { return PpStates.showCommandPalette }),
+                contentLoaderActive: Qt.binding(function() { return PopupStates.showCommandPalette }),
                 radius: root.windowRouding,
-                handleClose: () => { PpStates.showCommandPalette = false },
+                handleClose: () => { PopupStates.showCommandPalette = false },
             })
         }
 
         Loader {
             id: systemMonitorLoader
 
-            property real openProgress: Number(PpStates.showSystemMonitor)
+            property real openProgress: Number(PopupStates.showSystemMonitor)
             Behavior on openProgress { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
             opacity: root.shellOpacity * openProgress
@@ -160,7 +160,7 @@ ShellRoot {
                 DeviceStates
             ]
 
-            property real openProgress: Number(PpStates.showOSB)
+            property real openProgress: Number(PopupStates.showOSB)
             Behavior on openProgress { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
             opacity: root.shellOpacity * openProgress
@@ -168,8 +168,8 @@ ShellRoot {
 
             function handleShow(callback) {
                 // if (!osbLoader.isReady) return
-                // if (PpStates.showQuickSettings) return
-                PpStates.showOSB = true
+                // if (PopupStates.showQuickSettings) return
+                PopupStates.showOSB = true
                 autoHide.restart()
                 callback()
             }
@@ -204,7 +204,7 @@ ShellRoot {
                 id: autoHide
                 interval: 500
                 onTriggered: {
-                    PpStates.showOSB = false
+                    PopupStates.showOSB = false
                     osbLoader.dontLoad()
                 }
             }

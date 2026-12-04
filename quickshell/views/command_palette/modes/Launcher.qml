@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Widgets
-import "root:/"
-import "root:/_shared/generic"
+import "root:/core/services"
 import "root:/core/theme"
+import "root:/_shared/generic"
 
 ListView {
     id: root
@@ -21,7 +21,7 @@ ListView {
             let cmd = root.inpText;
             if (!root.inpText.startsWith(">")) {
                 const allApps = (
-                    root.inpText.startsWith("/") ? PpStates.cmpCustomCommands :
+                    root.inpText.startsWith("/") ? PopupStates.cmpCustomCommands :
                     [...DesktopEntries.applications.values].sort((a, b) => a.name.localeCompare(b.name))
                 );
 

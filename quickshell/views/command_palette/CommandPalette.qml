@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell
-import "root:/"
+import "root:/core/services"
 import "root:/core/theme"
 
 Canvas {
@@ -17,7 +17,7 @@ Canvas {
 
     Component.onCompleted: {
         cmdInput.forceActiveFocus()
-        PpStates.cmpHandleAutoComplete = (text) => { cmdInput.text = text }
+        PopupStates.cmpHandleAutoComplete = (text) => { cmdInput.text = text }
     }
 
     onPaint: {

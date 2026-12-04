@@ -4,8 +4,10 @@ import QtMultimedia
 import Quickshell.Io
 import Quickshell.Widgets
 import "root:/"
-import "root:/_shared/generic/"
+import "root:/core/services"
+import "root:/core/theme"
 import "root:/core/utils/"
+import "root:/_shared/generic/"
 
 Column {
     id: root
@@ -32,7 +34,7 @@ Column {
         if (option.startsWith("./") || option.startsWith("../")) {
             ShellStates.wallpapersDir = root.wallpapersDir
             root.typingWallsDir = ""
-            PpStates.cmpHandleAutoComplete("/wallpaper ")
+            PopupStates.cmpHandleAutoComplete("/wallpaper ")
         } else {
             ShellStates.currentWallpaper = wallpapersView.model[wallpapersView.currentIndex]
         }

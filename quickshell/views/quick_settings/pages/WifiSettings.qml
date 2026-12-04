@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Networking
-import "root:/"
-import "root:/_shared/generic"
+import "root:/core/services"
 import "root:/core/theme"
+import "root:/_shared/generic"
 import "../controls/"
 
 Column {
@@ -35,9 +35,9 @@ Column {
 
         SwitchToggle {
             Binding on checked {
-                value: SystemStates.wifiEnabled
+                value: DeviceStates.wifiEnabled
             }
-            onCheckedChanged: SystemStates.wifiEnabled = checked
+            onCheckedChanged: DeviceStates.wifiEnabled = checked
             height: headerPanel.height
             anchors.right: headerPanel.right
         }
@@ -85,7 +85,7 @@ Column {
 
 
 
-        model: SystemStates.wifiNetworks
+        model: DeviceStates.wifiNetworks
         highlight: Rectangle {
             width: root.width
             height: 34

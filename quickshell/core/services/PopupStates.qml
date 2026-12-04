@@ -17,10 +17,10 @@ QtObject {
     property var showSystemMonitor:  false
 
     function handleCloseAll() {
-        PpStates.showQuickSettings  = false
-        PpStates.showCommandPalette = false
-        PpStates.showSystemMonitor  = false
-        PpStates.showOSB            = false
+        root.showQuickSettings  = false
+        root.showCommandPalette = false
+        root.showSystemMonitor  = false
+        root.showOSB            = false
     }
 
     property var cmpHandleAutoComplete: (text) => {}
