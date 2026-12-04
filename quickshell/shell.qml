@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import QtQuick
 import "root:/"
 import "root:/core/services"
+import "root:/core/theme"
 import "root:/views/topbar"
 import "root:/views/background"
 import "root:/views/command_palette"
