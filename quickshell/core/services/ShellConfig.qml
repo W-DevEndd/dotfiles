@@ -7,6 +7,18 @@ import "root:/utils/"
 QtObject {
     id: root
 
+    // ---
+    // Top-level Shell
+    // ---
+
+    property int windowGaps: 6
+    property int windowRounding: 12
+
+    property real shellOpacity: 0.9
+
+    // --- 
+    // Wallpaper / Background
+    // ---
     readonly property url wallConfUrl: Quickshell.statePath("wall-conf.json")
     property string wallpapersDir: ""
     property var currentWallpaper

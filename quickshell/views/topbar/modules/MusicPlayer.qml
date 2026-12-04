@@ -50,6 +50,8 @@ BasePanel {
             width: Math.min(txt.implicitWidth, maxTextWidth)
             height: txt.implicitHeight
 
+            Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
+
             anchors.verticalCenter: row.verticalCenter
             x: root.padding
             clip: true
@@ -60,7 +62,13 @@ BasePanel {
                 anchors.verticalCenter: parent.verticalCenter
                 x: 0
 
-                onTextChanged: x = 0
+                onTextChanged: {
+                    scrollAnim.stop()
+                    x = 0
+                    if (marqueeContainer.overflow > 0) {
+                        scrollAnim.start()
+                    }
+                }
 
                 SequentialAnimation on x {
                     id: scrollAnim
