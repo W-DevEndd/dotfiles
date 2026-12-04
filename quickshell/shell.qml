@@ -7,10 +7,7 @@ import "root:/core/theme"
 import "root:/views"
 import "root:/views/topbar"
 import "root:/views/background"
-import "root:/views/command_palette"
-import "root:/views/quick_settings"
-import "root:/views/system_monitor"
-import "root:/views/overlays/"
+import "root:/views/overlays"
 import "root:/utils/"
 
 ShellRoot {

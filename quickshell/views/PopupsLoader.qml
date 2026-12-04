@@ -3,6 +3,9 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io 
 import "root:/core/services"
+import "./quick_settings"
+import "./command_palette"
+import "./system_monitor"
 import "./overlays"
 
 PanelWindow {
