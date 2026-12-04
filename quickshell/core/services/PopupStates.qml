@@ -23,20 +23,6 @@ QtObject {
         root.showOSB            = false
     }
 
-    property var cmpHandleAutoComplete: (text) => {}
-
-    property var cmpCustomCommands: [
-        {
-            name: "/wallpaper",
-            execute: () => { root.cmpHandleAutoComplete("/wallpaper ") },
-            dontCloseOnExec: true,
-        },
-        {
-            name: "/reset",
-            execute: () => { Quickshell.execDetached(["sh", "-c", "qs kill; qs"]) },
-        },
-    ]
-
     // Logic
     property var _logic: IpcHandler {
         target: "popup"
