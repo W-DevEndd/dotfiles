@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "root:/utils/"
+import "root:/core/utils"
 
 QtObject {
     id: root

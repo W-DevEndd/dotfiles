@@ -4,11 +4,11 @@ import Quickshell.Wayland
 import QtQuick
 import "root:/core/services"
 import "root:/core/theme"
+import "root:/core/utils"
 import "root:/views"
 import "root:/views/topbar"
 import "root:/views/background"
 import "root:/views/overlays"
-import "root:/utils/"
 
 ShellRoot {
     id: root

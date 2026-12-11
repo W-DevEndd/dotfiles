@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Widgets
 import "root:/core/theme"
+import "root:/core/utils"
 import "root:/_shared/generic"
 import "../"
 

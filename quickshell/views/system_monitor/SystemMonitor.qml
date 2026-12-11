@@ -1,8 +1,8 @@
 import QtQuick
 import "root:/core/theme"
 import "root:/core/services"
+import "root:/core/utils"
 import "root:/_shared/generic"
-import "root:/utils/"
 import "./controls/"
 
 Rectangle {
