@@ -179,7 +179,7 @@ BasePanel {
         Item {
             id: marqueeContainer
 
-            readonly property real maxTextWidth: 200
+            readonly property real maxTextWidth: 256
             readonly property real overflow: txt.implicitWidth - width
 
             width: Math.min(txt.implicitWidth, maxTextWidth)
