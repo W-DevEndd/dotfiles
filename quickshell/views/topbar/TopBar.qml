@@ -36,7 +36,7 @@ PanelWindow {
 
         onPaint: {
             var ctx = getContext("2d");
-            var pad = 2;
+            var pad = 5;
 
             ctx.clearRect(0, 0, bg.width, bg.height);
             ctx.fillStyle = Catppuccin.base;
