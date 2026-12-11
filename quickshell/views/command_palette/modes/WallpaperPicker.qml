@@ -158,51 +158,49 @@ Column {
         }
     }
 
-    Item {
+    QtObject {
         id: wallpapersCollector
+
         property string wallsDir: ""
         Binding on wallsDir { value: root.wallpapersDir }
         onWallsDirChanged: {
-            // console.log(wallsDir)
-            proc.exec(["ls", wallsDir])
+            if (wallsDir !== "") proc.exec(["ls", "-1", wallsDir])
         }
 
-        property var proc: Process {
+        property Process proc: Process {
             stdout: StdioCollector {
                 onStreamFinished: {
-                    let focusedIndex = 0;
-                    let wallpapers = []
-                    const exts = [
-                        ".png",
-                        ".jpeg",
-                        ".jpg",
-                        ".webp",
-                        ".mp4",
-                        ".mov",
-                    ]
-                    const files = this.text.split(/\s+/).filter(file => {
-                        var tmp = file.split('.');
-                        var fExt = '.' + tmp[tmp.length - 1];
-                        return exts.includes(fExt);
-                    })
-                    files.forEach((f, i) => {
+                    const imageExts = new Set(["png", "jpeg", "jpg", "webp"])
+                    const videoExts = new Set(["mp4", "mov"])
+                    const dir = wallpapersCollector.wallsDir.replace(/\/+$/, "")
+                    const currentName = ShellConfig.currentWallpaper?.name ?? ""
+
+                    let focusedIndex = 0
+                    const wallpapers = []
+
+                    const lines = this.text.split(/\r?\n/)
+                    for (let i = 0; i < lines.length; i++) {
+                        const f = lines[i]
+                        const dotIdx = f.lastIndexOf('.')
+                        if (dotIdx <= 0) continue
+
+                        const ext = f.slice(dotIdx + 1).toLowerCase()
+                        const isVideo = videoExts.has(ext)
+                        if (!isVideo && !imageExts.has(ext)) continue
+
+                        if (f === currentName) {
+                            focusedIndex = wallpapers.length
+                        }
+
                         wallpapers.push({
-                            type: (() => {
-                                var tmp = f.split('.');
-                                var fExt = '.' + tmp[tmp.length - 1];
-                                if ([".mp4", ".mov"].includes(fExt)) return "video";
-                                return "image";
-                            })(),
+                            type: isVideo ? "video" : "image",
                             name: f,
-                            path: [wallpapersCollector.wallsDir, f].join('/'),
+                            path: dir + "/" + f
                         })
-                        if (f === ShellConfig.currentWallpaper.name)
-                            focusedIndex = i
-                    })
+                    }
+
                     wallpapersView.unfilteredModel = wallpapers
                     wallpapersView.currentIndex = focusedIndex
-                    // wallpapersView.positionViewAtIndex(focusedIndex, ListView.Contain)
-                    // console.log(JSON.stringify(wallpapers, null, 2))
                 }
             }
         }
