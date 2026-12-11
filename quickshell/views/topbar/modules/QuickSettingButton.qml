@@ -21,7 +21,6 @@ BasePanel {
 
         HoverHandler {
             id: hoverHandler
-            enabled: true
             cursorShape: Qt.PointingHandCursor
         }
     }

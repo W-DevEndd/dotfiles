@@ -39,10 +39,12 @@ BasePanel {
 
         Repeater {
             model: Hyprland.workspaces
-            delegate: Item {
+            delegate: BasePanel {
                 height: workspcNumbers.height
                 width: height
 
+                borderWidth: 0
+                bgColor: hoverHandler.hovered && Hyprland.focusedWorkspace !== modelData ? Catppuccin.surface0 : "transparent"
 
                 BaseText {
                     id: numberDisplay
@@ -51,6 +53,16 @@ BasePanel {
                     Behavior on color { ColorAnimation { duration: 400; easing: Easing.OutExpo } }
 
                     anchors.centerIn: parent
+
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: modelData.activate()
+                    HoverHandler {
+                        id: hoverHandler
+                        cursorShape: Qt.PointingHandCursor
+                    }
                 }
             }
         }

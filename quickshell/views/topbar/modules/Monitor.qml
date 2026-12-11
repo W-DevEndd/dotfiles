@@ -9,6 +9,8 @@ BasePanel {
     width: r.width + padding * 2
     property int padding: 8
 
+    bgColor: hoverHandler.hovered ? Catppuccin.surface0 : Catppuccin.base
+
     Row {
         id: r
         x: root.padding
@@ -51,7 +53,11 @@ BasePanel {
 
     MouseArea {
         anchors.fill: root
-        cursorShape: Qt.PointingHandCursor
         onClicked: PopupStates.showSystemMonitor = !PopupStates.showSystemMonitor
+
+        HoverHandler {
+            id: hoverHandler
+            cursorShape: Qt.PointingHandCursor
+        }
     }
 }
