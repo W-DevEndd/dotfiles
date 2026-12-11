@@ -15,7 +15,7 @@ BasePanel {
         height: root.height - root.padding
         width: height
 
-        bgColor: Catppuccin.red
+        bgColor: Catppuccin.blue
         bgRadius: 6
         borderWidth: 0
 
