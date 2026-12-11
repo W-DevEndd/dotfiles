@@ -64,9 +64,7 @@ Column {
         snapMode: ListView.SnapToItem
 
         property var unfilteredModel: []
-        model: unfilteredModel.filter(
-            w => w.name.toLowerCase().includes(root.searchingName)
-        )
+        model: FuzzySearch.filter(unfilteredModel, root.searchingName)
         property int displayItems: 5
         spacing: 10
         property int itemWidth: width / displayItems - spacing

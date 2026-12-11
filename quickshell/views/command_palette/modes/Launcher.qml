@@ -22,32 +22,12 @@ ListView {
             let cmd = root.inpText;
             if (!root.inpText.startsWith(">")) {
                 const allApps = (
-                    root.inpText.startsWith("/") ? CommandRegistry.cmpCustomCommands :
-                    [...DesktopEntries.applications.values].sort((a, b) => a.name.localeCompare(b.name))
-                );
+                    root.inpText.startsWith("/")
+                    ? CommandRegistry.cmpCustomCommands
+                    : [...DesktopEntries.applications.values]
+                ).sort((a, b) => a.name.localeCompare(b.name))
 
-                const query = root.inpText.toLowerCase();
-                filteredApps = query === "" ? allApps : allApps
-                .map(app => {
-                    const name = app.name.toLowerCase();
-                    let qIdx = 0;
-                    let score = 0;
-                    let streak = 0;
-
-                    for (let i = 0; i < name.length && qIdx < query.length; i++) {
-                        if (name[i] === query[qIdx]) {
-                            if (i === 0 || name[i - 1] === " ") score += 10;
-                            streak++;
-                            score += streak * 5;
-                            qIdx++;
-                        } else streak = 0;
-                    }
-
-                    return { app: app, score: qIdx === query.length ? score : 0 };
-                })
-                .filter(item => item.score > 0)
-                .sort((a, b) => b.score - a.score || a.app.name.localeCompare(b.app.name))
-                .map(item => item.app);
+                filteredApps = FuzzySearch.filter(allApps, root.inpText)
             } else cmd = root.inpText.slice(1);
 
             if (!filteredApps.length) return [{
