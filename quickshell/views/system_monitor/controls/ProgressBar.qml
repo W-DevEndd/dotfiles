@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import "root:/core/theme"
 import "root:/_shared/generic"
 
@@ -7,44 +8,71 @@ Item {
 
     property string prefix: "$"
     property string displayValue: curr + " / " + to
+    property string sampleValue: displayValue 
     property color barColor: Catppuccin.red
-    property var curr: 35
-    property var from: 0
-    property var to: 100
-    height: 34
-
+    property real curr: 35
+    property real from: 0
+    property real to: 100
     property int spacing: 8
 
-    BaseText {
-        id: pfx
-        text: root.prefix
-        anchors {
-            left: root.left
-            verticalCenter: root.verticalCenter
-        }
+    implicitHeight: 34
+    implicitWidth: 250
+
+    TextMetrics {
+        id: valMetrics
+        font: val.font
+        text: root.sampleValue
     }
-    BaseText {
-        id: val
-        text: root.displayValue
-        anchors {
-            right: root.right
-            verticalCenter: root.verticalCenter
+
+    RowLayout {
+        anchors.fill: parent
+        spacing: root.spacing
+
+        BaseText {
+            id: pfx
+            text: root.prefix
+            Layout.alignment: Qt.AlignVCenter
         }
-    }
-    Rectangle {
-        x: root.spacing + pfx.width
-        anchors.verticalCenter: root.verticalCenter
-        height: pfx.height * 1
-        width: root.width - x - root.spacing - val.width
-        radius: height / 2
-        color: Catppuccin.crust
 
         Rectangle {
-            anchors.left: parent.left
-            height: parent.height
-            width: Math.max(height, parent.width * (root.curr / (root.to - root.from)))
+            id: track
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+            height: pfx.implicitHeight
             radius: height / 2
-            color: root.barColor
+            color: Catppuccin.crust
+            clip: true
+
+            Rectangle {
+                anchors {
+                    left: parent.left
+                    top: parent.top
+                    bottom: parent.bottom
+                }
+
+                property real progress: root.to > root.from
+                    ? Math.max(0, Math.min(1, (root.curr - root.from) / (root.to - root.from)))
+                    : 0
+
+                width: progress > 0 ? Math.max(height, parent.width * progress) : height
+                radius: height / 2
+                color: root.barColor
+
+                Behavior on width {
+                    NumberAnimation {
+                        duration: 150
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+        }
+
+        BaseText {
+            id: val
+            text: root.displayValue
+            Layout.preferredWidth: Math.ceil(valMetrics.width) + 2
+            Layout.alignment: Qt.AlignVCenter
+            horizontalAlignment: Text.AlignRight
         }
     }
 }

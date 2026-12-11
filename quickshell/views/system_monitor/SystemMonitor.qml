@@ -54,35 +54,26 @@ Rectangle {
                     width: rightPanel.width
 
                     prefix: ""
-                    displayValue: StrConverter.byteToH(curr, 2) + " / " + StrConverter.byteToH(to, 2)
+                    displayValue: StrConverter.byteToH(curr, 1)
+                    sampleValue: "00.0 GiB"
                     barColor: Catppuccin.green
                     curr: SystemMonitorStates.usedMem
                     from: 0
                     to: SystemMonitorStates.totalMem
                 }
+
                 ProgressBar {
                     width: rightPanel.width
 
                     prefix: ""
-                    displayValue: StrConverter.byteToH(curr, 2) + " / " + StrConverter.byteToH(to, 2)
+                    displayValue: StrConverter.byteToH(curr, 1)
+                    sampleValue: "00.0 GiB"
                     barColor: Catppuccin.lavender
                     curr: SystemMonitorStates.usedSwap
                     from: 0
                     to: SystemMonitorStates.totalSwap
                 }
-                // Repeater {
-                //     model: SystemMonitorStates.mounts
-                //     delegate: ProgressBar {
-                //         width: rightPanel.width
-                //
-                //         prefix: " (" + modelData.name +")"
-                //         displayValue: StrConverter.byteToH(curr) + " / " + StrConverter.byteToH(to)
-                //         barColor: Catppuccin.mauve
-                //         curr: modelData.used
-                //         from: 0
-                //         to: modelData.total
-                //     }
-                // }
+
             }
 
             Row {
@@ -132,6 +123,7 @@ Rectangle {
 
                         prefix: ""
                         value: StrConverter.byteToH(SystemMonitorStates.netUpPerS) + "/s"
+                        sampleValue: "000.0 MiB/s"
                         prefixColor: Catppuccin.red
                     }
                     AlignedKeyValueText {
@@ -139,6 +131,7 @@ Rectangle {
 
                         prefix: ""
                         value: StrConverter.byteToH(SystemMonitorStates.netDownPerS) + "/s"
+                        sampleValue: "000.0 MiB/s"
                         prefixColor: Catppuccin.yellow
                     }
                 }
